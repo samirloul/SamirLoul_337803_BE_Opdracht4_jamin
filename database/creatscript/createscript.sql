@@ -1,16 +1,10 @@
--- ==========================================
--- BE Opdracht 4 - Jamin - Userstory 01
--- Database + Tabellen + Relaties + Testdata
--- MySQL / MariaDB (InnoDB)
--- ==========================================
+
 
 DROP DATABASE IF EXISTS jamin_opdracht4;
 CREATE DATABASE jamin_opdracht4;
 USE jamin_opdracht4;
 
--- -------------------------------------------------------
--- 1) Contact
--- -------------------------------------------------------
+
 CREATE TABLE Contact (
   Id INT AUTO_INCREMENT PRIMARY KEY,
   Straat VARCHAR(50) NOT NULL,
@@ -24,9 +18,7 @@ CREATE TABLE Contact (
   DatumGewijzigd DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
 ) ENGINE=InnoDB;
 
--- -------------------------------------------------------
--- 2) Leverancier
--- -------------------------------------------------------
+
 CREATE TABLE Leverancier (
   Id INT AUTO_INCREMENT PRIMARY KEY,
   Naam VARCHAR(80) NOT NULL,
@@ -48,9 +40,7 @@ CREATE TABLE Leverancier (
 
 CREATE INDEX idx_leverancier_contactid ON Leverancier(ContactId);
 
--- -------------------------------------------------------
--- 3) Product
--- -------------------------------------------------------
+
 CREATE TABLE Product (
   Id INT AUTO_INCREMENT PRIMARY KEY,
   Naam VARCHAR(80) NOT NULL,
@@ -65,9 +55,7 @@ CREATE TABLE Product (
   UNIQUE KEY uq_product_naam (Naam)
 ) ENGINE=InnoDB;
 
--- -------------------------------------------------------
--- 4) Magazijn
--- -------------------------------------------------------
+
 CREATE TABLE Magazijn (
   Id INT AUTO_INCREMENT PRIMARY KEY,
   ProductId INT NOT NULL,
@@ -87,9 +75,7 @@ CREATE TABLE Magazijn (
 
 CREATE INDEX idx_magazijn_productid ON Magazijn(ProductId);
 
--- -------------------------------------------------------
--- 5) Allergeen
--- -------------------------------------------------------
+
 CREATE TABLE Allergeen (
   Id INT AUTO_INCREMENT PRIMARY KEY,
   Naam VARCHAR(50) NOT NULL,
@@ -103,9 +89,7 @@ CREATE TABLE Allergeen (
   UNIQUE KEY uq_allergeen_naam (Naam)
 ) ENGINE=InnoDB;
 
--- -------------------------------------------------------
--- 6) ProductPerAllergeen (koppeltabel)
--- -------------------------------------------------------
+
 CREATE TABLE ProductPerAllergeen (
   Id INT AUTO_INCREMENT PRIMARY KEY,
   ProductId INT NOT NULL,
@@ -132,9 +116,7 @@ CREATE TABLE ProductPerAllergeen (
 CREATE INDEX idx_ppa_allergeenid ON ProductPerAllergeen(AllergeenId);
 CREATE INDEX idx_ppa_productid ON ProductPerAllergeen(ProductId);
 
--- -------------------------------------------------------
--- 7) ProductPerLeverancier
--- -------------------------------------------------------
+
 CREATE TABLE ProductPerLeverancier (
   Id INT AUTO_INCREMENT PRIMARY KEY,
   LeverancierId INT NOT NULL,
@@ -162,11 +144,7 @@ CREATE TABLE ProductPerLeverancier (
 CREATE INDEX idx_ppl_productid ON ProductPerLeverancier(ProductId);
 CREATE INDEX idx_ppl_leverancierid ON ProductPerLeverancier(LeverancierId);
 
--- =======================================================
--- TESTDATA (uit de opdracht PDF)
--- =======================================================
 
--- Contact (6 records)
 INSERT INTO Contact (Id, Straat, Huisnummer, Postcode, Stad) VALUES
 (1,'Van Gilslaan',34,'1045CB','Hilvarenbeek'),
 (2,'Den Dolderpad',2,'1067RC','Utrecht'),
@@ -175,7 +153,6 @@ INSERT INTO Contact (Id, Straat, Huisnummer, Postcode, Stad) VALUES
 (5,'Leon van Bonstraat',213,'145XC','Lunteren'),
 (6,'Bea van Lingenlaan',234,'2197FG','Sint Pancras');
 
--- Leverancier (7 records, ContactId bij #7 is NULL)
 INSERT INTO Leverancier (Id, Naam, ContactPersoon, LeverancierNummer, Mobiel, ContactId) VALUES
 (1,'Venco','Bert van Linge','L1029384719','06-28493827',1),
 (2,'Astra Sweets','Jasper del Monte','L1029284315','06-39398734',2),
@@ -185,7 +162,6 @@ INSERT INTO Leverancier (Id, Naam, ContactPersoon, LeverancierNummer, Mobiel, Co
 (6,'Quality Street','Johan Nooij','L1029234586','06-23458456',6),
 (7,'Hom Ken Food','Hom Ken','L1029234599','06-23458477',NULL);
 
--- Product (14 records)
 INSERT INTO Product (Id, Naam, Barcode) VALUES
 (1,'Mintnopjes','8719587231278'),
 (2,'Schoolkrijt','8719587326713'),
@@ -202,7 +178,6 @@ INSERT INTO Product (Id, Naam, Barcode) VALUES
 (13,'Zoute Ruitjes','8719587323256'),
 (14,'Drop ninja''s','8719587323277');
 
--- Magazijn (13 records; record #10 AantalAanwezig = NULL)
 INSERT INTO Magazijn (Id, ProductId, VerpakkingsEenheid, AantalAanwezig) VALUES
 (1,1,5.0,453),
 (2,2,2.5,400),
@@ -218,7 +193,6 @@ INSERT INTO Magazijn (Id, ProductId, VerpakkingsEenheid, AantalAanwezig) VALUES
 (12,12,1.0,467),
 (13,13,5.0,20);
 
--- Allergeen (5 records)
 INSERT INTO Allergeen (Id, Naam, Omschrijving) VALUES
 (1,'Gluten','Dit product bevat gluten'),
 (2,'Gelatine','Dit product bevat gelatine'),
@@ -226,7 +200,6 @@ INSERT INTO Allergeen (Id, Naam, Omschrijving) VALUES
 (4,'Lactose','Dit product bevat lactose'),
 (5,'Soja','Dit product bevat soja');
 
--- ProductPerAllergeen (13 records)
 INSERT INTO ProductPerAllergeen (Id, ProductId, AllergeenId) VALUES
 (1,1,2),
 (2,1,1),
@@ -242,7 +215,6 @@ INSERT INTO ProductPerAllergeen (Id, ProductId, AllergeenId) VALUES
 (12,13,5),
 (13,14,5);
 
--- ProductPerLeverancier (18 records)
 INSERT INTO ProductPerLeverancier (Id, LeverancierId, ProductId, DatumLevering, Aantal, DatumEerstVolgendeLevering) VALUES
 (1,1,1,'2023-04-09',23,'2023-04-16'),
 (2,1,1,'2023-04-18',21,'2023-04-25'),
